@@ -4,9 +4,7 @@ Lab instructions: [Cloud Lab 3 — Understanding AWS Storage Options](https://gi
 
 - **Student name:** Huy Chanchhinghoir
 - **Student ID:** e20221469
-- **Learner Lab user name:** voclabs/user5619305=HUY_CHANCHHINGHOIR
-- **Region:** US East (N. Virginia) `us-east-1`
-- **Date completed:** [YYYY-MM-DD]
+
 
 ---
 
@@ -108,15 +106,15 @@ The page loaded successfully after the bucket policy was added. Before the polic
 
 ![EBS volume](images/04-ebs-volumes.png)
 
-I attached `Backup Volume` to `instance-1` as `/dev/sdf`. Linux showed the device as `[xvdf or nvme device shown by lsblk]`.
+I attached `Backup Volume` to `instance-1` as `/dev/sdf`. Because `t3.medium` is a Nitro instance, the volume appears as an NVMe device: `lsblk` listed the root volume as `nvme0n1` and `Backup Volume` as the unpartitioned 8 GiB disk `nvme1n1` (`/dev/xvdf` does not exist on this instance type).
 
 Commands used:
 
 ```bash
 lsblk
-sudo mkfs -t ext4 /dev/[device]
-sudo mkdir /mnt/my-ebs-volume
-sudo mount /dev/[device] /mnt/my-ebs-volume
+sudo mkfs -t ext4 /dev/nvme1n1
+sudo mkdir -p /mnt/my-ebs-volume
+sudo mount /dev/nvme1n1 /mnt/my-ebs-volume
 cd /mnt/my-ebs-volume
 echo "This is a test file" > testfile.txt
 ```
@@ -227,8 +225,8 @@ S3 used Block Public Access settings and a bucket policy. EC2 access used `ec2in
 
 ## Clean up
 
-- [ ] `instance-1`, `instance-2` and `instance-3` terminated.
-- [ ] `clab-efs` deleted.
-- [ ] `Backup Volume` deleted.
-- [ ] `efs-sg` and `ec2instances-sg` deleted.
-- [ ] S3 bucket emptied and deleted.
+- [x] `instance-1`, `instance-2` and `instance-3` terminated.
+- [x] `clab-efs` deleted.
+- [x] `Backup Volume` deleted.
+- [x] `efs-sg` and `ec2instances-sg` deleted.
+- [x] S3 bucket emptied and deleted.
