@@ -25,4 +25,4 @@
 ![Versioning enabled and 30d Standard-IA lifecycle](images/08-s3-versioning-lifecycle.png)
 
 ## Clean-Up Confirmation
-- [ ] `web-az-b`, `recovered-vol`, `app-data-snap`, S3 bucket (all versions emptied), `web-sg`, `dr-igw`, and `dr-vpc` deleted.
+- [x] `web-az-b`, `recovered-vol`, `app-data-snap`, S3 bucket (all versions emptied), `web-sg`, `dr-igw`, and `dr-vpc` deleted.
